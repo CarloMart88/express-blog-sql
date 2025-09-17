@@ -1,4 +1,6 @@
 const posts = require('../dataposts.js')
+//importo connection
+const connection = require('../data/db.js')
 
 
 // index // per vedere tutti gli elementi 
