@@ -1,14 +1,14 @@
 const mysql = require('mysql2')
 // preparo il db.js 
-const connection = mysql.connection({
+const connection = mysql.createConnection({
   host: 'localhost',
   user: 'root',
   password: 'root',
-  database: 'db_restaurant'
-})
+  database: 'db_resturant'
+});
 
 connection.connect((err) => {
-  if(err) throw err;
+  if (err) throw err;
   console.log('Connect to MySQL')
 })
 

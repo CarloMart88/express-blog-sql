@@ -15,14 +15,14 @@ Inseriamo un console.log nella logica di connessione e proviamo ad avviare l’a
 
 Milestone 2
 
-Facciamo sì che l’API di INDEX restituisca la lista di post recuperata dal database in formato JSON
-Verifichiamo su Postman che la risposta sia corretta
+Facciamo sì che l’API di INDEX restituisca la lista di post recuperata dal database in formato JSON ok
+Verifichiamo su Postman che la risposta sia corretta ko
 
 Milestone 3
 
-Facciamo sì che l’API di DESTROY permetta di eliminare un post dal database
-Verifichiamo su Postman che la chiamata non dia errore e risponda 204
-Verifichiamo su MySQL Workbench che il post venga effettivamente rimosso
+Facciamo sì che l’API di DESTROY permetta di eliminare un post dal database ok
+Verifichiamo su Postman che la chiamata non dia errore e risponda 204 ko
+Verifichiamo su MySQL Workbench che il post venga effettivamente rimosso ko
 
 Milestone 4
 

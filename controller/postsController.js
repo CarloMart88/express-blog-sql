@@ -1,4 +1,4 @@
-const posts = require('../dataposts.js')
+
 //importo connection
 const connection = require('../data/db.js')
 
@@ -6,35 +6,25 @@ const connection = require('../data/db.js')
 // index // per vedere tutti gli elementi 
 
 const index = (req , res) => {
-  //facendo così già restituisco l'array
-  const tag = req.query.tags
+  
+  const sql = 'SELECT * FROM posts'
 
-  let filterPost = posts
-  
-  if(tag){
-    filterPost = posts.filter(item => item.tags.includes(tag))
-  }
-  
-  res.json(filterPost)
+  connection.query(sql , (err , results) => {
+
+    if(err) return res.status(500).json({ error : "errore durante l'esecuzione della query" + err});
+    res.json(results)
+
+  })
   
 }
 
 // show // per vedere tutti gli elementi 
 
 const show = (req , res) => {
-  const id = parseInt(req.params.id)
+  
+  const {id } = res.params
 
-  //uso id per trovare il singolo elemento
- 
-  const post = posts.find(elem => elem.id === id)
- 
-  // effettuiamo un controllo su post per vedere se esiste
-  if(!post){
-    return res.status(404).json({ error: '404 not found '
-      ,messagge:'Post non presente'})
-  }
-
-  res.json(post)
+  const sql = "SELECT FROM posts WHERE id = ?"
 }
 
 // store // per creare un elemento nuovo
@@ -136,22 +126,17 @@ const modify = (req , res) => {
 // remove  // per eliminare un elemento con id 
 
 const destroy = (req , res) => {
-  const id = parseInt(req.params.id)
+  //recupero l'id
+  const { id } = res.params;
 
-  // ricopio la logica di show per trovare un elemento con id per poi rimuoverlo con slice
-  //uso id per trovare il singolo elemento
-  
-  const post = posts.find(elem => elem.id === id)
- 
-  // effettuiamo un controllo su post per vedere se esiste
-  if(!post){
-    return res.status(404).json({ error: '404 not found '
-      ,messagge:'Post non presente'})
-  }
+  //creo la query
+  const sql = 'SELECT * FROM posts WHERE id = ?';
 
-  posts.splice(posts.indexOf(post) , 1);
+  connection.query(sql , [id] , (err) => {
+    if(err) return res.status(500).json({error:"errore nell'esecuzione della query"+ err });
+    res.sendStatus(204);    
 
-  res.sendStatus(204)
+  })
 
 }
 
