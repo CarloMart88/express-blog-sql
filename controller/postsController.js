@@ -22,9 +22,17 @@ const index = (req , res) => {
 
 const show = (req , res) => {
   
-  const {id } = res.params
+  const {id } = req.params
 
   const sql = "SELECT FROM posts WHERE id = ?"
+
+  connection.query(sql , [id] , (err , results) => {
+    //controllo che non ci siano errori 
+    if(err) return res.status(500).json({error: "errore durante l'esecuzione della query" + err})
+      // controllo anche che la query non sia un array vuoto
+      if(results.length === 0) return res.status(404).json({ error: "post non trovato"});
+      res.json(results)
+  })
 }
 
 // store // per creare un elemento nuovo
@@ -127,7 +135,7 @@ const modify = (req , res) => {
 
 const destroy = (req , res) => {
   //recupero l'id
-  const { id } = res.params;
+  const { id } = req.params;
 
   //creo la query
   const sql = 'SELECT * FROM posts WHERE id = ?';
