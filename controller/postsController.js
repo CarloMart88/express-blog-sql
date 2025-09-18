@@ -138,7 +138,7 @@ const destroy = (req , res) => {
   const { id } = req.params;
 
   //creo la query
-  const sql = 'SELECT * FROM posts WHERE id = ?';
+  const sql = 'DELETE FROM posts WHERE id = ?';
 
   connection.query(sql , [id] , (err) => {
     if(err) return res.status(500).json({error:"errore nell'esecuzione della query"+ err });
